@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "JackyPooWoo",
+    "slug": "jackypoowoo",
+    "version": "1.0.0",
+    "scheme": "jackypoowoo",
+    "platforms": ["ios", "android"],
+    "assetBundlePatterns": ["**/*"]
+  }
+}
