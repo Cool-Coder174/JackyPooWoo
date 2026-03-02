@@ -2,9 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 body {
-  @apply bg-cardboard-paper text-inkDark;
+  @apply text-inkDark;
   font-family: var(--font-nunito), sans-serif;
+  background: linear-gradient(145deg, #D4B896 0%, #C4A265 50%, #B8956A 100%);
+  min-height: 100vh;
 }
 
 body::before {
@@ -21,4 +41,13 @@ body::before {
 :focus-visible {
   outline: 3px solid #1A2E12;
   outline-offset: 3px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }

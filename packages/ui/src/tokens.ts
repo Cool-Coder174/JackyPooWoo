@@ -14,6 +14,29 @@ export const COLORS = {
   sage: '#6B8C5A',
   clay: '#6B3A1F',
   moss: '#4A6741',
+  lavender: {
+    DEFAULT: '#C4B5FD',
+    light: '#DDD6FE',
+    dark: '#A78BFA',
+  },
+  mintGreen: '#86EFAC',
+} as const;
+
+export const glass = {
+  background: 'rgba(255, 255, 255, 0.12)',
+  border: 'rgba(255, 255, 255, 0.18)',
+  shadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+} as const;
+
+export const spacing = {
+  '1x': '8px',
+  '2x': '16px',
+  '3x': '24px',
+  '4x': '32px',
+  '5x': '40px',
+  '6x': '48px',
+  '7x': '56px',
+  '8x': '64px',
 } as const;
 
 export const NAV_PAGES = ['about', 'support', 'schedule', 'shoutout', 'shop'] as const;

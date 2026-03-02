@@ -36,7 +36,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <NavWrapper />
-        <main id="main-content" className="md:pl-24 pb-20 md:pb-0 min-h-screen">
+        <main id="main-content" className="pt-16 min-h-screen">
           {children}
         </main>
       </body>

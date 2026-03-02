@@ -1,13 +1,15 @@
 "use client";
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useRef, useCallback } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { COLORS } from './tokens';
+import { GlassCard } from './GlassCard';
 
 export interface CollageHeroProps {
   src?: string;
   alt?: string;
   className?: string;
+  framed?: boolean;
 }
 
 const NOISE_SVG =
@@ -17,12 +19,12 @@ export function CollageHero({
   src = '/hero/collage.png',
   alt = 'Collage hero',
   className,
+  framed,
 }: CollageHeroProps) {
   const [failed, setFailed] = useState(false);
 
-  return (
+  const inner = (
     <motion.div
-      className={className}
       animate={{ y: [0, -14, 0] }}
       transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
     >
@@ -83,4 +85,70 @@ export function CollageHero({
       )}
     </motion.div>
   );
+
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const rotateX = useMotionValue(0);
+  const rotateY = useMotionValue(0);
+  const translateX = useMotionValue(0);
+  const translateY = useMotionValue(0);
+
+  const springConfig = { stiffness: 200, damping: 25 };
+  const sRotateX = useSpring(rotateX, springConfig);
+  const sRotateY = useSpring(rotateY, springConfig);
+  const sTranslateX = useSpring(translateX, springConfig);
+  const sTranslateY = useSpring(translateY, springConfig);
+
+  const MAX_ROTATE = 4;   // degrees
+  const MAX_SHIFT = 6;    // pixels
+
+  const handlePointerMove = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      const el = containerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const cx = (e.clientX - rect.left) / rect.width - 0.5;   // -0.5 … 0.5
+      const cy = (e.clientY - rect.top) / rect.height - 0.5;
+
+      rotateY.set(cx * MAX_ROTATE);
+      rotateX.set(-cy * MAX_ROTATE);
+      translateX.set(cx * MAX_SHIFT);
+      translateY.set(cy * MAX_SHIFT);
+    },
+    [rotateX, rotateY, translateX, translateY],
+  );
+
+  const handlePointerLeave = useCallback(() => {
+    rotateX.set(0);
+    rotateY.set(0);
+    translateX.set(0);
+    translateY.set(0);
+  }, [rotateX, rotateY, translateX, translateY]);
+
+  if (framed) {
+    return (
+      <div
+        ref={containerRef}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        style={{ perspective: 800 }}
+        className={className}
+      >
+        <motion.div
+          style={{
+            rotateX: sRotateX,
+            rotateY: sRotateY,
+            x: sTranslateX,
+            y: sTranslateY,
+          }}
+        >
+          <GlassCard hoverLift className="p-4 sm:p-6 drop-shadow-xl">
+            {inner}
+          </GlassCard>
+        </motion.div>
+      </div>
+    );
+  }
+
+  return <div className={className}>{inner}</div>;
 }
